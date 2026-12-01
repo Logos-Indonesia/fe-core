@@ -30,6 +30,8 @@ jobs:
           node-version: 24
           registry-url: https://registry.npmjs.org
       - if: inputs.registry != 'github'
+        run: npm install -g npm@latest
+      - if: inputs.registry != 'github'
         run: npm publish .pack-test/*.tgz --access public --provenance --registry=https://registry.npmjs.org
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
