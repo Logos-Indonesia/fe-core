@@ -1,0 +1,31 @@
+:root {
+  --logos-paper: #f8f7f2;
+  --logos-ink: #17212b;
+  --logos-cobalt: #3763e6;
+  --logos-teal: #0e8c7f;
+  --logos-color-page: var(--logos-paper);
+  --logos-color-surface: #fff;
+  --logos-color-text: var(--logos-ink);
+  --logos-color-muted: #53606b;
+  --logos-color-border: #c7cdd1;
+  --logos-color-action-primary: var(--logos-ink);
+  --logos-color-on-primary: #fff;
+  --logos-color-focus: var(--logos-cobalt);
+  --logos-color-info: #284fae;
+  --logos-color-info-bg: #eaf0ff;
+  --logos-color-success: #075c53;
+  --logos-color-success-bg: #dff4ee;
+  --logos-color-danger: #ab3039;
+  --logos-font-body:
+    "Plus Jakarta Sans Variable", "Plus Jakarta Sans", system-ui, sans-serif;
+  --logos-font-display: "Fraunces Variable", "Fraunces", Georgia, serif;
+  --logos-space-1: 0.25rem;
+  --logos-space-2: 0.5rem;
+  --logos-space-3: 0.75rem;
+  --logos-space-4: 1rem;
+  --logos-space-6: 1.5rem;
+  --logos-space-8: 2rem;
+  --logos-radius: 0.65rem;
+  --logos-shadow: 0 4px 24px -4px rgb(23 33 43 / 0.08);
+  --logos-motion: 160ms;
+}

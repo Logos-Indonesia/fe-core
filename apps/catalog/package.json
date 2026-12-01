@@ -1,0 +1,20 @@
+{
+  "name": "catalog",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build"
+  },
+  "dependencies": {
+    "@fontsource-variable/fraunces": "^5",
+    "@fontsource-variable/plus-jakarta-sans": "^5",
+    "@logos-indonesia/fe-logos": "workspace:*",
+    "lucide-react": "^1.77.0",
+    "react": "^19",
+    "react-dom": "^19"
+  },
+  "devDependencies": {
+    "vite": "^7"
+  }
+}

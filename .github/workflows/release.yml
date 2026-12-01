@@ -1,0 +1,44 @@
+name: Rilis fe-logos
+on:
+  workflow_dispatch:
+    inputs:
+      registry:
+        description: Tujuan rilis
+        required: true
+        type: choice
+        options: [github, npm, both]
+permissions:
+  contents: read
+  packages: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm test:pack
+      - uses: actions/setup-node@v4
+        if: inputs.registry != 'github'
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - if: inputs.registry != 'github'
+        run: npm publish .pack-test/*.tgz --access public --registry=https://registry.npmjs.org
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      - uses: actions/setup-node@v4
+        if: inputs.registry != 'npm'
+        with:
+          node-version: 24
+          registry-url: https://npm.pkg.github.com
+          scope: '@logos-indonesia'
+      - if: inputs.registry != 'npm'
+        run: npm publish .pack-test/*.tgz --registry=https://npm.pkg.github.com
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

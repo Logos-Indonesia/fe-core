@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.next/
+*.tgz
+*.tsbuildinfo
+.pack-test/
+next-env.d.ts
+.pnpm-store/

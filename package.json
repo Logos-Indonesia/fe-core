@@ -1,0 +1,16 @@
+{
+  "name": "fe-logos",
+  "private": true,
+  "packageManager": "pnpm@10.27.0",
+  "scripts": {
+    "build": "pnpm --filter @logos-indonesia/fe-logos build && pnpm --filter catalog build",
+    "dev": "pnpm --filter @logos-indonesia/fe-logos build && pnpm --filter catalog dev",
+    "test:pack": "node scripts/test-pack.mjs"
+  },
+  "devDependencies": {
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "playwright": "^1.65.1",
+    "typescript": "^5.9.3"
+  }
+}
