@@ -6,3 +6,4 @@ dist/
 .pack-test/
 next-env.d.ts
 .pnpm-store/
+docs/*
