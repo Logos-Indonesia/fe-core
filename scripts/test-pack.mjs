@@ -48,7 +48,7 @@ for (const dir of ["apps/catalog", "fixtures/next"]) {
   data.dependencies["@logos-indonesia/fe-logos"] = "file:../../" + archive;
   writeFileSync(manifest, JSON.stringify(data, null, 2));
 }
-run("pnpm", ["install", "--offline", "--no-frozen-lockfile"], workspace);
+run("pnpm", ["install", "--prefer-offline", "--no-frozen-lockfile"], workspace);
 run("pnpm", ["--filter", "catalog", "build"], workspace);
 run("pnpm", ["--filter", "next-consumer", "build"], workspace);
 
