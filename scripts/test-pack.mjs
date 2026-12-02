@@ -110,7 +110,7 @@ try {
       for (const width of [360, 768, 1440]) {
         await page.setViewportSize({ width, height: 900 });
         await page.goto(url);
-        assert.equal(await page.locator(".spec").count(), 20);
+        assert.equal(await page.locator(".spec").count(), 28);
         assert(
           await page.evaluate(
             () => document.documentElement.scrollWidth <= innerWidth,

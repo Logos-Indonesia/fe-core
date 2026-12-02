@@ -5,9 +5,13 @@
   --logos-teal: #0e8c7f;
   --logos-color-page: var(--logos-paper);
   --logos-color-surface: #fff;
+  /* Hover rows, muted panels, sidebar hover. */
+  --logos-color-surface-muted: #f1f2ee;
   --logos-color-text: var(--logos-ink);
   --logos-color-muted: #53606b;
   --logos-color-border: #c7cdd1;
+  /* Dividers inside cards and lists, lighter than input borders. */
+  --logos-color-border-subtle: #e2e5e7;
   --logos-color-action-primary: var(--logos-ink);
   --logos-color-on-primary: #fff;
   --logos-color-focus: var(--logos-cobalt);
@@ -15,7 +19,10 @@
   --logos-color-info-bg: #eaf0ff;
   --logos-color-success: #075c53;
   --logos-color-success-bg: #dff4ee;
+  --logos-color-warning: #8a4b00;
+  --logos-color-warning-bg: #fff3dc;
   --logos-color-danger: #ab3039;
+  --logos-color-danger-bg: #fdecec;
   --logos-font-body:
     "Plus Jakarta Sans Variable", "Plus Jakarta Sans", system-ui, sans-serif;
   --logos-font-display: "Fraunces Variable", "Fraunces", Georgia, serif;
@@ -23,9 +30,26 @@
   --logos-space-2: 0.5rem;
   --logos-space-3: 0.75rem;
   --logos-space-4: 1rem;
+  --logos-space-5: 1.25rem;
   --logos-space-6: 1.5rem;
   --logos-space-8: 2rem;
+  --logos-space-10: 2.5rem;
   --logos-radius: 0.65rem;
+  --logos-radius-sm: 0.4rem;
+  --logos-radius-lg: 1rem;
+  --logos-radius-full: 999px;
   --logos-shadow: 0 4px 24px -4px rgb(23 33 43 / 0.08);
+  --logos-shadow-sm: 0 1px 2px rgb(23 33 43 / 0.06);
+  --logos-shadow-lg: 0 18px 48px -12px rgb(23 33 43 / 0.18);
   --logos-motion: 160ms;
+
+  /* Sidebar. Override these to theme the navigation without touching the page. */
+  --logos-sidebar-width: 15rem;
+  --logos-sidebar-bg: var(--logos-color-surface);
+  --logos-sidebar-border: var(--logos-color-border);
+  --logos-sidebar-text: var(--logos-color-muted);
+  --logos-sidebar-hover-bg: var(--logos-color-surface-muted);
+  --logos-sidebar-active-bg: var(--logos-color-info-bg);
+  --logos-sidebar-active-text: var(--logos-color-info);
+  --logos-sidebar-section-text: var(--logos-color-muted);
 }

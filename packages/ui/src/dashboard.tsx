@@ -87,12 +87,32 @@ export function ActivityList({ activities }: ActivityListProps) {
 export type DashboardShellProps = {
   sidebar: SidebarProps;
   children: ReactNode;
+  /**
+   * `flow` (default): the whole page scrolls.
+   * `app`: the shell fills the viewport, the sidebar stays put, and only the content scrolls.
+   */
+  layout?: "flow" | "app";
+  /** Bar above the content, e.g. breadcrumbs, search, or account actions. */
+  topbar?: ReactNode;
 };
-export function DashboardShell({ sidebar, children }: DashboardShellProps) {
-  return (
-    <div className="logos-shell">
-      <Sidebar {...sidebar} />
+export function DashboardShell({
+  sidebar,
+  children,
+  layout = "flow",
+  topbar,
+}: DashboardShellProps) {
+  const body = topbar ? (
+    <div className="logos-dashboard-main">
+      <div className="logos-topbar">{topbar}</div>
       <div className="logos-dashboard-body">{children}</div>
+    </div>
+  ) : (
+    <div className="logos-dashboard-body">{children}</div>
+  );
+  return (
+    <div className={layout === "app" ? "logos-shell logos-shell-app" : "logos-shell"}>
+      <Sidebar {...sidebar} />
+      {body}
     </div>
   );
 }
